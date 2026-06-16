@@ -1,12 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit';
 import createSagaMiddleware from 'redux-saga';
-import counterReducer from './slices/counterSlice';
+
+import authReducer from '../store/slices/authSlice';
 import rootSaga from './sagas/rootSaga';
+import counterReducer from './slices/counterSlice';
 
 const sagaMiddleware = createSagaMiddleware();
 
 export const store = configureStore({
   reducer: {
+    auth: authReducer,
     counter: counterReducer,
     // Add more reducers (slices) here
   },
